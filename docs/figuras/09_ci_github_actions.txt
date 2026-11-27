@@ -1,0 +1,24 @@
+FIGURA 09 — Qué es CI (GitHub Actions)
+======================================
+
+SIN CI:
+  Solo TÚ pruebas en tu PC → "en mi máquina funciona"
+
+CON CI:
+  Tú haces push a GitHub
+        |
+        v
+  GitHub Actions (máquina ubuntu temporal)
+        |
+        +-- build + compose up
+        +-- verificar app1 y app2
+        +-- stop app1 → solo app2
+        +-- (luego) terraform validate si hay infra/
+        +-- artifact evidencias/
+        +-- compose down
+        |
+        v
+  Resultado verde/rojo en la pestaña Actions
+
+Mensaje de empresa:
+  Reproducibilidad = el repo se prueba solo, sin tu laptop.

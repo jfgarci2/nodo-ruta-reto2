@@ -1,0 +1,83 @@
+# CI = Integración Continua: en cada push/PR, una máquina de GitHub
+# repite pruebas clave del lab para demostrar que el repo es reproducible.
+name: ci-nodo-ruta
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lab-local:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Preparar data/pedidos.json
+        run: python scripts/datos.py preparar
+
+      - name: Levantar Compose (app1, app2, proxy)
+        run: docker compose -f ayuda_opcional/compose.yaml up -d --build
+
+      - name: Esperar healthy app1 y app2
+        run: |
+          for i in $(seq 1 30); do
+            s1=$(docker inspect -f '{{.State.Health.Status}}' nodo-ruta-lab-app1-1 2>/dev/null || echo starting)
+            s2=$(docker inspect -f '{{.State.Health.Status}}' nodo-ruta-lab-app2-1 2>/dev/null || echo starting)
+            echo "intento $i app1=$s1 app2=$s2"
+            if [ "$s1" = "healthy" ] && [ "$s2" = "healthy" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose -f ayuda_opcional/compose.yaml ps
+          docker compose -f ayuda_opcional/compose.yaml logs --tail 80
+          exit 1
+
+      - name: I01 verificar app1 y app2
+        run: |
+          python scripts/verificar_servicio.py http://127.0.0.1:8090/pedidos \
+            --esperadas app1,app2 \
+            --salida evidencias/ci_i01_inicio.json
+
+      - name: I02 stop app1 y verificar solo app2
+        run: |
+          docker compose -f ayuda_opcional/compose.yaml stop app1
+          python scripts/verificar_servicio.py http://127.0.0.1:8090/pedidos \
+            --esperadas app2 \
+            --salida evidencias/ci_i02_fallo_app1.json
+
+      - name: Recuperar app1
+        run: |
+          docker compose -f ayuda_opcional/compose.yaml start app1
+          for i in $(seq 1 30); do
+            s1=$(docker inspect -f '{{.State.Health.Status}}' nodo-ruta-lab-app1-1 2>/dev/null || echo starting)
+            echo "app1=$s1"
+            [ "$s1" = "healthy" ] && break
+            sleep 2
+          done
+
+      - name: Terraform fmt/validate (si existe infra/)
+        if: hashFiles('infra/**/*.tf') != ''
+        run: |
+          terraform -chdir=infra fmt -check
+          terraform -chdir=infra init -backend=false
+          terraform -chdir=infra validate
+
+      - name: Subir evidencias CI
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-ci
+          path: evidencias/
+          if-no-files-found: warn
+
+      - name: Bajar stack
+        if: always()
+        run: docker compose -f ayuda_opcional/compose.yaml down
