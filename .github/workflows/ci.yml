@@ -20,7 +20,12 @@ jobs:
           python-version: "3.12"
 
       - name: Preparar data/pedidos.json
-        run: python scripts/datos.py preparar
+        run: |
+          if [ -f data/pedidos.json ]; then
+            echo "data/pedidos.json ya existe en el repo; se reutiliza"
+          else
+            python scripts/datos.py preparar
+          fi
 
       - name: Levantar Compose (app1, app2, proxy)
         run: docker compose -f ayuda_opcional/compose.yaml up -d --build
