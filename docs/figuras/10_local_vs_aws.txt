@@ -1,0 +1,14 @@
+FIGURA 10 — Local vs AWS (diseño Fase 4)
+========================================
+
+LOCAL                              AWS (código en infra/, SIN apply)
+-----                              --------------------------------
+Tú → :8090 → NGINX                 Tú → ALB (HTTP/HTTPS+ACM)
+              |                                  |
+         app1   app2                      Fargate tarea1  tarea2
+              |                           (2 AZ / 2 subnets)
+         data/pedidos.json                 S3 versionado
+         respaldos/                        (versiones = respaldo)
+         compose logs                      CloudWatch Logs
+         imagen local                      ECR
+         push manual                       OIDC GitHub → IAM (sin keys)

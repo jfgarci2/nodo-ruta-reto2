@@ -128,7 +128,7 @@ Figura: `docs/figuras/03_flujo_comandos_arranque.txt`
 | 2026-11-27 | I06 RUNBOOK | OK | `RUNBOOK.md` (instrucciones equipo) |
 | 2026-11-27 | Script auto | OK | `scripts/pruebas.ps1` (mentoría; no obligatorio guía) |
 | 2026-11-27 | Fase 2 GitHub | OK | repo https://github.com/jfgarci2/nodo-ruta-reto2 |
-| 2026-11-27 | Fase 3 CI | creado | `.github/workflows/ci.yml` (Terraform se activa en F4) |
+| 2026-11-27 | Fase 3 CI | VERDE | Actions run #2 OK (45s); run #1 rojo histórico |
 
 ### 1.7 Empaquetar ≠ datos vivos (muy importante)
 
