@@ -1,0 +1,41 @@
+# Secretos y entorno local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+aws_credentials
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Datos generados / evidencias pesadas o temporales
+respaldos/
+evidencias/auto_*/
+evidencias/*_runbook.json
+
+# Docker / OS
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office temporal
+~$*
+
+# Terraform (estado y locks; el CÓDIGO sí se sube)
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/.terraform.lock.hcl
+*.tfvars
+!*.tfvars.example
+
+# IDE
+.idea/
+.vscode/
+*.swp

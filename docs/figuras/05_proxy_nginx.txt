@@ -1,0 +1,19 @@
+FIGURA 05 — Proxy / NGINX
+=========================
+
+SIN proxy (malo para el cliente):
+  Tú ----> app1
+  Tú ----> app2     (debes conocer 2 direcciones)
+
+CON reverse proxy (este lab):
+  Tú ----:8090----> [ NGINX = proxy ] ----> app1:8080
+                         |            ----> app2:8080
+                    una sola puerta
+
+Analogía:
+  Recepción del edificio = NGINX
+  Oficinas = app1 y app2
+  Tú solo conoces la recepción (8090)
+
+Si una oficina cierra (stop app1):
+  la recepción intenta la otra (proxy_next_upstream)

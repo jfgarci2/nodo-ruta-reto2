@@ -1,0 +1,16 @@
+FIGURA 06 — I02: caída de app1
+==============================
+
+12:52:16  stop app1
+                 |
+                 v
+  Tú --:8090--> [NGINX] --X--> app1 (Stopped)
+                    \
+                     +--> app2 (healthy)  --> datos OK
+
+12:53:08  verificar --esperadas app2  => CUMPLE
+
+Nota RTO:
+  El reloj ~52s es tiempo de la prueba (anotar + correr script).
+  El salto real del proxy ocurre en la siguiente petición (segundos).
+  No es "alta disponibilidad del PC": si cae el PC, cae todo.

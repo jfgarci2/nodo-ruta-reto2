@@ -1,0 +1,15 @@
+FIGURA 08 — Progreso del reto
+=============================
+
+FASE 1 LOCAL
+  [████████████████░░░░] ~80%
+  HECHO: I01 I02 I03 I04 I05 + logs leídos + RUNBOOK.md
+  FALTA: ensayar RUNBOOK (I06) + scripts/pruebas.ps1
+
+FASE 2 Git/GitHub          [░░░░]  pendiente
+FASE 3 CI Actions          [░░░░]  pendiente
+FASE 4 Terraform diseño    [░░░░]  pendiente (sin apply / $0)
+FASE 5 Docs + pitch PDF    [██░░]  informe Cap.1 ya iniciado
+
+TOTAL aproximado:  ~40-45% del reto completo
+  (Fase 1 es la más larga; 2-5 son más lineales)

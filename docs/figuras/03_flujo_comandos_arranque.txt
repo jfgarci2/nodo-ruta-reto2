@@ -1,0 +1,25 @@
+FIGURA 03 — Flujo de arranque (PowerShell)
+==========================================
+
+  [1] cd carpeta del reto
+           |
+           v
+  [2] python scripts/datos.py preparar
+           |  (si "ya existe" --> OK, seguir)
+           v
+  [3] docker compose -f ayuda_opcional/compose.yaml up -d --build
+           |
+           |  descarga/build + crea red + arranca 3 servicios
+           v
+  [4] docker compose -f ayuda_opcional/compose.yaml ps
+           |
+           |  ¿app1 y app2 (healthy)?
+           +-- NO --> esperar 15-30s y repetir ps / ver logs
+           |
+           YES
+           v
+  [5] Listo para I01 / I02 ...
+           |
+           v
+  Verificar:
+    python scripts/verificar_servicio.py http://127.0.0.1:8090/pedidos ...

@@ -1,0 +1,29 @@
+FIGURA 02 — Docker Compose en Nodo Ruta (local)
+================================================
+
+  Tu PC (Windows)
+  =====================================================
+  PowerShell / navegador
+         |
+         |  http://127.0.0.1:8090/...
+         v
+  +------------------+
+  | proxy (NGINX)    |   puerto host 8090 --> 80 dentro
+  +--------+---------+
+           |
+     balancea peticiones
+        /        \
+       v          v
+  +--------+  +--------+
+  | app1   |  | app2   |   INSTANCE_ID distinto
+  |healthy?|  |healthy?|
+  +---+----+  +---+----+
+      |           |
+      +-----+-----+
+            |
+            v
+   [data/pedidos.json]   bind mount solo lectura
+   version: datos-v1
+
+Definido en: ayuda_opcional/compose.yaml
+Proxy DNS Docker: app1:8080 y app2:8080 (nginx.conf)

@@ -1,0 +1,25 @@
+FIGURA 04 — Qué va en la imagen vs qué se monta al correr
+=========================================================
+
+BUILD (empaquetar) — Dockerfile
+--------------------------------
+  python:3-slim
+       |
+       +-- COPY app.py              --> código en la imagen
+       +-- COPY pedidos.json        --> copia "de fábrica" en la imagen
+                                       (NO es la fuente de verdad del lab)
+
+RUN (Compose up) — runtime
+--------------------------
+  Contenedor app1 / app2
+  /data/pedidos.json  <=====  BIND MOUNT (gana este)
+                              ../data/pedidos.json del PC
+                              read_only: true
+
+  INSTANCE_ID=app1   o   INSTANCE_ID=app2   (solo cambia el nombre)
+
+Mensaje de empresa:
+  Empaquetas CÓDIGO (imagen).
+  Los DATOS viven fuera (volumen / S3 / EFS).
+  Si copias datos solo en la imagen, al recrear el contenedor
+  pierdes cambios o no compartes estado entre réplicas.

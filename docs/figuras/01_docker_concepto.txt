@@ -1,0 +1,24 @@
+FIGURA 01 — Docker: imagen vs contenedor
+========================================
+
+  [Dockerfile + app.py]
+           |
+           |  docker build
+           v
+     +-----------+
+     |  IMAGEN   |   = receta / plantilla
+     +-----------+
+        /     \
+       v       v
+  +--------+ +--------+
+  | app1   | | app2   |   = CONTENEDORES (procesos vivos)
+  | :8080  | | :8080  |
+  +--------+ +--------+
+       \       /
+        \     /
+         v   v
+   data/pedidos.json   (archivo en el PC, NO dentro de la imagen)
+
+Mensaje clave:
+  La imagen no guarda tus pedidos de producción.
+  Los datos viven FUERA (bind mount / S3 en el diseño nube).

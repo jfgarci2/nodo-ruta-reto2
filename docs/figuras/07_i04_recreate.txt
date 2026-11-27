@@ -1,0 +1,21 @@
+FIGURA 07 — I04 force-recreate (persistencia)
+=============================================
+
+ANTES:
+  contenedor app1 (proceso A) --lee--> data/pedidos.json (PC)
+  evidencia: antes_recreate.json  CUMPLE  version datos-v1
+
+COMANDO:
+  docker compose ... up -d --force-recreate app1
+       |
+       |  apaga + BORRA contenedor viejo + crea uno NUEVO
+       v
+
+DESPUÉS:
+  contenedor app1 (proceso B, nuevo) --lee--> data/pedidos.json (MISMO archivo)
+  evidencia: despues_recreate.json  CUMPLE  version datos-v1
+
+Conclusión:
+  Recrear contenedor ≠ restaurar respaldo.
+  Persistencia = datos FUERA (bind mount).
+  Respaldo = copia en respaldos/ (I05).
