@@ -1,5 +1,17 @@
 # infra/ — Diseño AWS con Terraform (SIN apply)
 
+## Estructura (como en Platzi)
+
+| Archivo | Rol |
+|---|---|
+| `versions.tf` | Versión de Terraform y providers |
+| `providers.tf` | Conector AWS + tags |
+| `variables.tf` | Perillas de entrada |
+| `main.tf` | Recursos (VPC, ALB, ECS, S3, ECR, OIDC) |
+| `outputs.tf` | Salidas / mapa local→AWS |
+
+Antes lo partí en varios `.tf` por tema (válido también). Terraform **junta todos** los `.tf` de la carpeta; Platzi suele poner todo el cuerpo en `main.tf`.
+
 ## Regla de oro
 
 ```text

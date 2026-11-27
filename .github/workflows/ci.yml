@@ -68,6 +68,12 @@ jobs:
             sleep 2
           done
 
+      - name: Setup Terraform
+        if: hashFiles('infra/**/*.tf') != ''
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.0"
+
       - name: Terraform fmt/validate (si existe infra/)
         if: hashFiles('infra/**/*.tf') != ''
         run: |
